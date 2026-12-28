@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* A page may set --heading (and --heading-weight) to use its own heading font. */
+  --font-heading: var(--heading, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif);
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-red: #e21325;
+  --color-black: #111211;
+  --color-paper: #f8f5f0;
+  --color-mist: #efebe4;
+  --color-ash: #5c5f5b;
+  --color-dim: #878a86;
+  --breakpoint-xs: 26rem;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide: slide 70s linear infinite;
+  @keyframes slide {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  --animate-arrive: arrive 0.6s ease-out both;
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-black);
+    font-size: 1rem;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-weight: var(--heading-weight, 400);
+  }
+  a,
+  button,
+  summary,
+  th,
+  strong,
+  b {
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #e21325;
+    color: #fff;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 94rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* The room above and below each home section: one size everywhere, so the page has one rhythm. */
+@utility section-y {
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
+}
+
+@utility display {
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* Section titles: serif, two tight lines. */
+@utility title {
+  font-weight: 400;
+  font-size: clamp(2.375rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* The four phone screens lie on top of each other. The one that is on brings its parts in one by one. */
+@layer components {
+  .screen {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .screen[data-on] {
+    opacity: 1;
+  }
+  .step-in > * {
+    --n: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+    transition: opacity 0.2s, transform 0s 0.25s, filter 0s 0.25s;
+  }
+  .step-in > :nth-child(2) { --n: 1; }
+  .step-in > :nth-child(3) { --n: 2; }
+  .step-in > :nth-child(4) { --n: 3; }
+  .step-in > :nth-child(5) { --n: 4; }
+  .step-in > :nth-child(n + 6) { --n: 5; }
+  .screen[data-on] .step-in > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 0.6s, transform 0.6s, filter 0.6s;
+    transition-timing-function: var(--ease-settle);
+    transition-delay: calc(0.12s + var(--n) * 0.07s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-in > * {
+      transform: none;
+      filter: none;
+      transition: none !important;
+    }
+  }
+}
+
+/*
+ * Text styles of the home page, measured from the reference design. The t-* styles are for home sections;
+ * parts shared with other pages take them through the home: variant, so those pages keep their own type.
+ */
+/* Wide screens where the steps section holds still while it scrolls. Same condition as pinQuery in journey-steps.tsx. */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference));
+
+@custom-variant home (&:where(:root:has(#home) *));
+
+@utility t-section {
+  font-family: var(--font-heading);
+  font-size: clamp(2.125rem, 4.4vw, 3rem);
+  font-weight: var(--heading-weight, 400);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility t-closing {
+  font-family: var(--font-heading);
+  /* Shrinks with the screen on phones, so each of its two lines stays on one line. */
+  font-size: max(min(8.4vw, 2.25rem), min(5.4vw, 4rem));
+  font-weight: var(--heading-weight, 400);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility t-quote {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: var(--heading-weight, 400);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+@utility t-stat {
+  font-family: var(--font-heading);
+  font-size: clamp(2.875rem, 5.2vw, 4.125rem);
+  font-weight: var(--heading-weight, 400);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@utility t-card {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: var(--heading-weight, 400);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+@utility t-feature {
+  font-family: var(--font-sans);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+@utility t-item {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+@utility t-lead {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--color-ash);
+}
+
+@utility t-text {
+  font-size: 0.84375rem;
+  line-height: 1.85;
+  color: var(--color-ash);
+}
+
+@utility t-nav {
+  font-size: 0.84375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-ash);
+}
+
+@utility t-link {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+@utility t-note {
+  font-size: 0.78125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 0.65625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+@utility t-number {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-dim);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
