@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuoteForm } from "./quote-form";
 
 /** One field and one button. The full form opens in the same panel, with what was typed already filled in. */
-export function QuoteStart() {
+export function QuoteStart({ service }: { service?: string }) {
   const field = useRef<HTMLInputElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [contact, setContact] = useState<string | null>(null);
@@ -22,8 +22,8 @@ export function QuoteStart() {
 
   if (contact !== null) {
     return (
-      <div ref={card} className="mt-[30px] w-full max-w-[42rem] scroll-mt-24 rounded-2xl bg-white p-5 text-left text-black sm:p-8">
-        <QuoteForm contact={contact} />
+      <div ref={card} className="mt-[30px] w-full max-w-[42rem] scroll-mt-24 rounded-2xl bg-card p-5 text-left text-ink sm:p-8">
+        <QuoteForm contact={contact} service={service} />
       </div>
     );
   }
@@ -37,7 +37,7 @@ export function QuoteStart() {
         </button>
       </form>
       <p className="mt-3 t-note text-white/80">
-        Rather tell us everything? <button type="button" onClick={() => open()} className="inline-block py-1 underline underline-offset-4 hover:text-white">Use the full form</button>
+        Rather tell us everything? <button type="button" onClick={() => open()} className="inline-block py-1 max-sm:py-3 underline underline-offset-4 hover:text-white">Use the full form</button>
       </p>
     </>
   );

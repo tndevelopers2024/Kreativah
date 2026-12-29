@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { PillButton } from "./button";
 
-const field = "mt-1.5 block w-full rounded-xl border border-black/20 bg-white px-4 py-3 text-lg:text-base";
+const field = "mt-1.5 block w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 text-base";
 
-/** Sends the enquiry through the visitor's own WhatsApp or email app, so no server is needed. */
-/** `contact` is the phone number or email already typed above. */
-export function QuoteForm({ contact = "" }: { contact?: string }) {
+/**
+ * Sends the enquiry through the visitor's own WhatsApp or email app, so no server is needed.
+ * `contact` is the phone number or email already typed above, `service` the name of a service to tick beforehand.
+ */
+export function QuoteForm({ contact = "", service }: { contact?: string; service?: string }) {
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -55,8 +58,8 @@ export function QuoteForm({ contact = "" }: { contact?: string }) {
         <legend>What do you need? Choose any that apply.</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {services.map((s) => (
-            <label key={s.slug} className="cursor-pointer rounded-full border border-black/20 px-4 py-2 text-base has-checked:bg-black has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-red">
-              <input type="checkbox" name="service" value={s.name} className="sr-only" />
+            <label key={s.slug} className="cursor-pointer rounded-full border border-ink/20 px-4 py-2 text-base max-sm:px-3 max-sm:text-[0.8125rem] has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-red">
+              <input type="checkbox" name="service" value={s.name} defaultChecked={s.name === service} className="sr-only" />
               {s.name}
             </label>
           ))}
@@ -70,9 +73,7 @@ export function QuoteForm({ contact = "" }: { contact?: string }) {
         </span>
       </label>
       <div>
-        <button type="submit" className="h-[34px] px-4 text-[13.5px] leading-none font-medium rounded-full bg-black text-white hover:bg-red">
-          {channel ? `Continue in ${channel}` : "Prepare my request"}
-        </button>
+        <PillButton>{channel ? `Continue in ${channel}` : "Prepare my request"}</PillButton>
       </div>
       <div role="status">
         {message && (

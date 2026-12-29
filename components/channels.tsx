@@ -19,8 +19,8 @@ const channels: [IconName, string, string][] = [
  */
 export function Channels() {
   return (
-    <section className="bg-paper py-12 md:py-16" aria-labelledby="channels">
-      <h2 id="channels" className="px-5 text-center font-sans font-normal text-[0.8125rem] leading-normal tracking-normal text-dim">
+    <section className="py-12 md:py-16" aria-labelledby="channels">
+      <h2 id="channels" className="px-5 text-center font-sans font-medium text-[0.8125rem] leading-normal tracking-normal text-dim">
         Getting your business found wherever customers look
       </h2>
       <div className="group mt-7 flex overflow-clip select-none [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
@@ -32,7 +32,7 @@ export function Channels() {
             className={`flex min-w-full shrink-0 items-center justify-around gap-12 pr-12 motion-safe:animate-slide group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] md:gap-[4.5rem] md:pr-[4.5rem] motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-4 motion-reduce:px-5 ${copy ? "motion-reduce:hidden" : ""}`}
           >
             {channels.map(([icon, name, type]) => (
-              <li key={name} className={`leading-none whitespace-nowrap text-black/45 transition-colors hover:text-red ${type}`}>
+              <li key={name} className={`leading-none whitespace-nowrap text-ink/45 dark:text-ink/50 transition-colors hover:text-red ${type}`}>
                 <Link href={`/${name.toLowerCase().replace(" ", "-")}`} prefetch={false} tabIndex={copy ? -1 : undefined} className="flex items-center gap-2.5 py-1 [font-weight:inherit]">
                   <Icon name={icon} className="size-5 shrink-0" />
                   {name}

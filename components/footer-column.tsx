@@ -6,8 +6,8 @@ import { useState } from "react";
 export function Column({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <nav aria-labelledby={id} className="max-lg:border-b max-lg:border-black/10">
-      <h2 id={id} className="text-lg home:t-label lg:text-[1.625rem]">
+    <nav aria-labelledby={id} className="max-lg:border-b max-lg:border-ink/10">
+      <h2 id={id} className="text-lg home:t-label home:font-semibold lg:text-[1.625rem]">
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-13 w-full items-center justify-between home:uppercase lg:hidden">
           {title}
           <span aria-hidden className="text-2xl text-red">{open ? "−" : "+"}</span>

@@ -17,11 +17,11 @@ export const site = {
   social: [] as { label: string; href: string }[],
 };
 
-/** Sections of the home page, plus two pages that are not built: those show the 404. */
+/** Sections of the home page, the pages built so far. */
 export const nav = [
-  { href: "/#services", label: "Services" },
-  { href: "/#industries", label: "Industries" },
+  { href: "/services", label: "Services" },
+  { href: "/industries", label: "Industries" },
   { href: "/work", label: "Our work" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
 ];

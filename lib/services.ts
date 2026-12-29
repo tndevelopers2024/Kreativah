@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/icons";
+
 export type Tone = "red" | "black" | "mist" | "white";
 
 export type Service = {
@@ -8,7 +10,7 @@ export type Service = {
   short: string;
   headline: string;
   intro: string;
-  includes: { name: string; detail: string }[];
+  includes: { name: string; icon: IconName; detail: string }[];
   steps: { name: string; detail: string }[];
   faqs: { q: string; a: string }[];
   related: string[];
@@ -25,11 +27,11 @@ export const services: Service[] = [
     intro:
       "A brand is the set of decisions that makes people pick you over the shop next door. We work out those decisions with you first. The name, logo and guidelines follow from them.",
     includes: [
-      { name: "Brand strategy", detail: "Who you serve, what you promise them and how you differ from the alternatives, written down in plain language." },
-      { name: "Naming and taglines", detail: "A shortlist of names and lines that are easy to say, spell and remember, with first-pass domain checks." },
-      { name: "Logo design", detail: "A mark that holds up on a signboard, a phone screen and a rubber stamp, supplied in every format you need." },
-      { name: "Brand guidelines", detail: "Rules for colour, type, tone and layout that your printer and your next hire can both follow." },
-      { name: "Rebranding", detail: "An update to a brand you have outgrown, with a rollout plan so existing customers still recognise you." },
+      { name: "Brand strategy", icon: "target", detail: "Who you serve, what you promise them and how you differ from the alternatives, written down in plain language." },
+      { name: "Naming and taglines", icon: "tag", detail: "A shortlist of names and lines that are easy to say, spell and remember, with first-pass domain checks." },
+      { name: "Logo design", icon: "shapes", detail: "A mark that holds up on a signboard, a phone screen and a rubber stamp, supplied in every format you need." },
+      { name: "Brand guidelines", icon: "book", detail: "Rules for colour, type, tone and layout that your printer and your next hire can both follow." },
+      { name: "Rebranding", icon: "refresh", detail: "An update to a brand you have outgrown, with a rollout plan so existing customers still recognise you." },
     ],
     steps: [
       { name: "Listen", detail: "We talk to you, your team and, where possible, a few of your customers." },
@@ -53,11 +55,11 @@ export const services: Service[] = [
     intro:
       "Most people meet your business through a post, a pack or a hoarding long before they talk to you. We design those pieces so they look like they came from the same company.",
     includes: [
-      { name: "Social media creatives", detail: "Post, story and carousel designs, plus templates your team can edit." },
-      { name: "Brochures and flyers", detail: "Print pieces with a clear reading order and one obvious next step." },
-      { name: "Packaging", detail: "Labels, boxes and pouches prepared to your printer's specifications." },
-      { name: "Company profiles and pitch decks", detail: "Documents that explain your business to buyers, partners and investors." },
-      { name: "Hoardings and event branding", detail: "Large-format design made to be read in a few seconds, from a distance." },
+      { name: "Social media creatives", icon: "image", detail: "Post, story and carousel designs, plus templates your team can edit." },
+      { name: "Brochures and flyers", icon: "page", detail: "Print pieces with a clear reading order and one obvious next step." },
+      { name: "Packaging", icon: "box", detail: "Labels, boxes and pouches prepared to your printer's specifications." },
+      { name: "Company profiles and pitch decks", icon: "slides", detail: "Documents that explain your business to buyers, partners and investors." },
+      { name: "Hoardings and event branding", icon: "board", detail: "Large-format design made to be read in a few seconds, from a distance." },
     ],
     steps: [
       { name: "Brief", detail: "We confirm the audience, the message, the size and the deadline." },
@@ -81,12 +83,12 @@ export const services: Service[] = [
     intro:
       "Visitors arrive with a question. A good website answers it quickly and makes it simple to call, book or buy. We design, build and look after sites and apps that do that.",
     includes: [
-      { name: "Business websites", detail: "Fast, mobile-first sites that your team can update without calling a developer." },
-      { name: "Landing pages", detail: "Single-purpose pages matched to one campaign, with enquiry tracking in place." },
-      { name: "E-commerce", detail: "Shopify and WooCommerce stores, including product setup, payments and shipping." },
-      { name: "UI/UX design", detail: "Screen flows and prototypes you can click through before anything is built." },
-      { name: "Web and mobile apps", detail: "Customer portals, booking tools and internal systems for web, Android and iOS." },
-      { name: "Maintenance", detail: "Updates, backups, security checks and small changes after launch." },
+      { name: "Business websites", icon: "window", detail: "Fast, mobile-first sites that your team can update without calling a developer." },
+      { name: "Landing pages", icon: "cursor", detail: "Single-purpose pages matched to one campaign, with enquiry tracking in place." },
+      { name: "E-commerce", icon: "cart", detail: "Shopify and WooCommerce stores, including product setup, payments and shipping." },
+      { name: "UI/UX design", icon: "layers", detail: "Screen flows and prototypes you can click through before anything is built." },
+      { name: "Web and mobile apps", icon: "phone", detail: "Customer portals, booking tools and internal systems for web, Android and iOS." },
+      { name: "Maintenance", icon: "shield", detail: "Updates, backups, security checks and small changes after launch." },
     ],
     steps: [
       { name: "Plan", detail: "We agree the pages, the features and what a visitor should do on each one." },
@@ -111,12 +113,12 @@ export const services: Service[] = [
     intro:
       "Customers now search on Google, on Maps and by asking AI assistants. We improve your site and your listings so you can be found, understood and cited in all three.",
     includes: [
-      { name: "On-page SEO", detail: "Pages, titles and content shaped around what your customers actually search for." },
-      { name: "Technical SEO", detail: "Fixes for speed, crawling, indexing and structured data." },
-      { name: "Local SEO", detail: "Consistent listings and location pages for searches in your area." },
-      { name: "Google Business Profile", detail: "Setup, categories, photos, posts and a steady approach to reviews." },
-      { name: "Link building", detail: "Mentions from relevant, genuine sites. No bought link packages." },
-      { name: "AEO and GEO", detail: "Clear, well-sourced content that AI assistants can quote when they answer questions in your field." },
+      { name: "On-page SEO", icon: "page", detail: "Pages, titles and content shaped around what your customers actually search for." },
+      { name: "Technical SEO", icon: "gauge", detail: "Fixes for speed, crawling, indexing and structured data." },
+      { name: "Local SEO", icon: "pin", detail: "Consistent listings and location pages for searches in your area." },
+      { name: "Google Business Profile", icon: "shop", detail: "Setup, categories, photos, posts and a steady approach to reviews." },
+      { name: "Link building", icon: "link", detail: "Mentions from relevant, genuine sites. No bought link packages." },
+      { name: "AEO and GEO", icon: "spark", detail: "Clear, well-sourced content that AI assistants can quote when they answer questions in your field." },
     ],
     steps: [
       { name: "Audit", detail: "We find what is holding the site back and rank fixes by impact." },
@@ -141,11 +143,11 @@ export const services: Service[] = [
     intro:
       "Posting every day is not a strategy. We plan what your pages should be known for, make the content and stay around for the conversation that follows.",
     includes: [
-      { name: "Strategy and content calendars", detail: "Themes, formats and dates planned ahead, so you approve once instead of every morning." },
-      { name: "Page management", detail: "Scheduling, publishing and keeping every profile current." },
-      { name: "Reels", detail: "Short videos planned, shot and edited for how each platform is watched." },
-      { name: "Community management", detail: "Replies to comments and messages in your voice, with sales enquiries passed on quickly." },
-      { name: "Influencer marketing", detail: "Creators chosen for their audience, with clear briefs and disclosed partnerships." },
+      { name: "Strategy and content calendars", icon: "calendar", detail: "Themes, formats and dates planned ahead, so you approve once instead of every morning." },
+      { name: "Page management", icon: "grid", detail: "Scheduling, publishing and keeping every profile current." },
+      { name: "Reels", icon: "play", detail: "Short videos planned, shot and edited for how each platform is watched." },
+      { name: "Community management", icon: "chat", detail: "Replies to comments and messages in your voice, with sales enquiries passed on quickly." },
+      { name: "Influencer marketing", icon: "users", detail: "Creators chosen for their audience, with clear briefs and disclosed partnerships." },
     ],
     steps: [
       { name: "Review", detail: "We look at your pages, your competitors and what your audience responds to." },
@@ -169,12 +171,12 @@ export const services: Service[] = [
     intro:
       "Ads work when the audience, the message and the landing page agree with each other. We manage all three, and track enquiries so you can see what your budget brings in.",
     includes: [
-      { name: "Google Ads", detail: "Search, Shopping and display campaigns for people already looking for what you sell." },
-      { name: "Meta Ads", detail: "Facebook and Instagram campaigns built around strong creative and careful testing." },
-      { name: "YouTube Ads", detail: "Video campaigns that make their point before the skip button appears." },
-      { name: "LinkedIn Ads", detail: "Campaigns aimed by job role, company and industry for B2B sales." },
-      { name: "Remarketing", detail: "Timely reminders for people who visited but did not enquire or buy." },
-      { name: "Lead generation campaigns", detail: "Ad, form and follow-up set up together so leads reach your team quickly." },
+      { name: "Google Ads", icon: "search", detail: "Search, Shopping and display campaigns for people already looking for what you sell." },
+      { name: "Meta Ads", icon: "thumb", detail: "Facebook and Instagram campaigns built around strong creative and careful testing." },
+      { name: "YouTube Ads", icon: "play", detail: "Video campaigns that make their point before the skip button appears." },
+      { name: "LinkedIn Ads", icon: "briefcase", detail: "Campaigns aimed by job role, company and industry for B2B sales." },
+      { name: "Remarketing", icon: "refresh", detail: "Timely reminders for people who visited but did not enquire or buy." },
+      { name: "Lead generation campaigns", icon: "inbox", detail: "Ad, form and follow-up set up together so leads reach your team quickly." },
     ],
     steps: [
       { name: "Set the target", detail: "We work out what a lead or sale can cost and still be worthwhile." },
@@ -198,13 +200,13 @@ export const services: Service[] = [
     intro:
       "From a two-minute company film to a week of product photos, we handle the script, the shoot and the edit. Every shoot is planned so the footage works in more than one place.",
     includes: [
-      { name: "Corporate films", detail: "Your people, place and process, told clearly for customers and recruits." },
-      { name: "Ad films", detail: "Scripted spots for television, YouTube and social media." },
-      { name: "Product shoots", detail: "Clean catalogue images and styled photographs for stores and campaigns." },
-      { name: "Reels shoots", detail: "Several short videos captured in one planned session." },
-      { name: "Drone and event coverage", detail: "Aerial and on-ground footage, with the required permissions arranged beforehand." },
-      { name: "Video editing", detail: "Cutting, colour, sound and subtitles, including for footage you already have." },
-      { name: "Motion graphics and 2D/3D animation", detail: "Explainers, product animations and logo stings for things a camera cannot show." },
+      { name: "Corporate films", icon: "film", detail: "Your people, place and process, told clearly for customers and recruits." },
+      { name: "Ad films", icon: "megaphone", detail: "Scripted spots for television, YouTube and social media." },
+      { name: "Product shoots", icon: "camera", detail: "Clean catalogue images and styled photographs for stores and campaigns." },
+      { name: "Reels shoots", icon: "phone", detail: "Several short videos captured in one planned session." },
+      { name: "Drone and event coverage", icon: "drone", detail: "Aerial and on-ground footage, with the required permissions arranged beforehand." },
+      { name: "Video editing", icon: "scissors", detail: "Cutting, colour, sound and subtitles, including for footage you already have." },
+      { name: "Motion graphics and 2D/3D animation", icon: "box", detail: "Explainers, product animations and logo stings for things a camera cannot show." },
     ],
     steps: [
       { name: "Script", detail: "We agree the message, the script and a shot list." },
@@ -228,12 +230,12 @@ export const services: Service[] = [
     intro:
       "Good writing wins the first enquiry. Good follow-up wins the second order. We write your content and set up the email and WhatsApp messages that keep customers coming back.",
     includes: [
-      { name: "Website copy", detail: "Clear pages that explain what you do, for whom and what to do next." },
-      { name: "Blogs", detail: "Articles that answer real customer questions and support your search visibility." },
-      { name: "Ad copy and scripts", detail: "Headlines, captions and video scripts written for where they will appear." },
-      { name: "Email campaigns", detail: "Newsletters, offers and announcements, designed, sent and measured." },
-      { name: "WhatsApp campaigns", detail: "Approved message templates sent to customers who have opted in." },
-      { name: "Marketing automation", detail: "Welcome messages, reminders and follow-ups that send themselves at the right time." },
+      { name: "Website copy", icon: "window", detail: "Clear pages that explain what you do, for whom and what to do next." },
+      { name: "Blogs", icon: "pen", detail: "Articles that answer real customer questions and support your search visibility." },
+      { name: "Ad copy and scripts", icon: "megaphone", detail: "Headlines, captions and video scripts written for where they will appear." },
+      { name: "Email campaigns", icon: "mail", detail: "Newsletters, offers and announcements, designed, sent and measured." },
+      { name: "WhatsApp campaigns", icon: "chat", detail: "Approved message templates sent to customers who have opted in." },
+      { name: "Marketing automation", icon: "clock", detail: "Welcome messages, reminders and follow-ups that send themselves at the right time." },
     ],
     steps: [
       { name: "Learn", detail: "We collect the questions your customers ask and the words they use." },

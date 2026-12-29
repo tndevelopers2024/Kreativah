@@ -1,4 +1,7 @@
-export type Review = { quote: string; name: string; business: string };
+import type { StaticImageData } from "next/image";
+
+/** The photo is optional: the client's own shop, product or work. Without one the card shows only the words. */
+export type Review = { quote: string; name: string; business: string; photo?: StaticImageData };
 
 /**
  * Real words from real clients only, used with their permission.

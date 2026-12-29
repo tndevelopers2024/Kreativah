@@ -22,6 +22,8 @@ export function LostLens() {
       <span aria-hidden>4</span>
       <motion.span
         data-motion
+        // Always light: it lies on red in both looks.
+        data-theme="light"
         aria-hidden
         className="relative z-10 mx-[0.04em] block size-[0.74em] shrink-0"
         initial={{ x: "-85%", y: "12%", rotate: -22 }}

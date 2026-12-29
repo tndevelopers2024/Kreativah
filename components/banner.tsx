@@ -1,46 +1,76 @@
-import Image from "next/image";
-import Link from "next/link";
-import photo from "@/images/banner.jpg";
-import { ButtonLink } from "./button";
-import { ContainerScroll } from "./ui/container-scroll-animation";
+"use client";
 
-/** The photo fills the screen, with the headline in the middle. */
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import team from "@/images/opening.jpg";
+import { PillLink } from "./button";
+import { Icon, type IconName } from "./icons";
+import { Rise } from "./motion";
+
+const words = ["customers.", "enquiries.", "orders."];
+const places: IconName[] = ["search", "pin", "camera", "play", "chat"];
+
+/** The word at the end of the headline changes every few seconds. It holds still for less motion. */
+function Turning() {
+  const still = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (still) return;
+    const timer = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
+    return () => clearInterval(timer);
+  }, [still]);
+  return (
+    <>
+      <span className="sr-only">{words[0]}</span>
+      <span aria-hidden className="relative inline-grid overflow-hidden pb-[0.12em] align-bottom text-red">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span key={words[i]} initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "-110%" }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+            {words[i]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
+  );
+}
+
+/** The words on the left and a full photo beside them, which fades into the page under the words. On small screens the photo comes after them. */
 export function Banner() {
   return (
-    <section>
-      <ContainerScroll
-        photo={<Image
-          src={photo}
-          alt="A team working at laptops, with a line chart on one screen"
-          fill
-          placeholder="blur"
-          loading="eager"
-          fetchPriority="high"
-          sizes="(max-width: 767px) 330vw, 100vw"
-          className="object-cover"
-          draggable={false}
-        />}
-      >
-        {/* Shade over the photo so the white words stay easy to read. */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/55 to-black/70" />
-
-        <div className="flex flex-1 flex-col items-center justify-center px-5 pt-14 text-center">
-          <Link href="/#services" className="inline-flex h-7 items-center gap-2.5 rounded-full bg-white/14 pr-[9px] pl-3 font-mono text-[10.5px] leading-none font-medium tracking-[0.06em] uppercase backdrop-blur hover:bg-white/24">
-            <span aria-hidden className="size-2 shrink-0 rounded-full bg-red" />
-            Brand, web and campaigns <span className="max-sm:hidden">in one place</span>
-            <span aria-hidden className="text-base leading-none text-white/70">›</span>
-          </Link>
-          <h1 className="mx-auto mt-[22px] max-w-5xl font-heading text-[clamp(2.5rem,6.3vw,4.125rem)] leading-[1.02] tracking-[-0.03em] max-sm:text-[clamp(2rem,10.8vw,2.5rem)]">
-            <span className="sm:block">Digital marketing that</span> <span className="sm:block">brings you <span className="text-red">customers.</span></span>
+    <section className="relative isolate flex min-h-[max(36rem,calc(100svh-10rem))] flex-col justify-center pt-28 lg:pb-10">
+      <div className="relative order-last mt-10 h-80 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_72%,transparent)] sm:h-[26rem] lg:absolute lg:inset-0 lg:-z-20 lg:mt-0 lg:h-auto lg:[mask-image:linear-gradient(to_bottom,black_82%,transparent)]">
+        <Image src={team} alt="" fill loading="eager" sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-paper from-28% via-paper/85 via-46% to-transparent to-66% lg:block" />
+        {/* Behind the menu. */}
+        <div className="absolute inset-x-0 top-0 hidden h-36 bg-linear-to-b from-paper/95 via-paper/80 via-50% to-transparent lg:block" />
+      </div>
+      {/* A soft red light behind the words. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_30%_0%,var(--lamp),transparent)]" />
+      <div className="wrap max-lg:text-center">
+        <Rise>
+          <h1 className="font-heading text-[clamp(2.5rem,5.6vw,5.25rem)] lg:text-[clamp(3rem,min(5.6vw,9.4svh),5.25rem)] leading-[1.05] tracking-[-0.035em]">
+            <span className="block">Digital marketing</span> <span className="block">that brings you</span> <span className="block"><Turning /></span>
           </h1>
-          <p className="mx-auto mt-[26px] max-w-[25rem] text-[15.5px] leading-[1.8] text-white/85 max-sm:mt-4">
+        </Rise>
+        <Rise delay={0.1}>
+          <p className="mt-6 max-w-[27rem] text-[15.5px] leading-[1.8] font-medium text-ash max-lg:mx-auto">
             We get your business found on Google, followed on social media and messaged on WhatsApp.
           </p>
-          <div className="mt-[22px] max-sm:mt-4">
-            <ButtonLink href="#quote" tone="white">Get a quote</ButtonLink>
-          </div>
-        </div>
-      </ContainerScroll>
+        </Rise>
+        <Rise delay={0.2} className="mt-8">
+          <PillLink href="#quote">Get a quote</PillLink>
+        </Rise>
+        <Rise delay={0.3} className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 max-lg:justify-center">
+          <span aria-hidden className="flex">
+            {places.map((name) => (
+              <span key={name} className="-ml-2.5 grid size-10 place-items-center rounded-full border border-ink/10 bg-card text-red first:ml-0">
+                <Icon name={name} className="size-[1.125rem]" />
+              </span>
+            ))}
+          </span>
+          <span className="text-[13px] leading-snug text-ash">Search, maps, social, video and chat</span>
+        </Rise>
+      </div>
     </section>
   );
 }

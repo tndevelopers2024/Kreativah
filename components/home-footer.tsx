@@ -1,9 +1,9 @@
 import { Sen } from "next/font/google";
-import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { Column } from "./footer-column";
+import { Logo } from "./logo";
 import { RiseFromLine } from "./motion";
 import { BackToTop } from "./pick-link";
 
@@ -25,10 +25,10 @@ const columns = [
     id: "footer-company",
     title: "Company",
     links: [
-      { href: "/#about", label: "About us" },
+      { href: "/about", label: "About us" },
       { href: "/work", label: "Our work" },
-      { href: "/#industries", label: "Industries" },
-      { href: "/#quote", label: "Get a quote" },
+      { href: "/industries", label: "Industries" },
+      { href: "/contact", label: "Get a quote" },
     ],
   },
   {
@@ -42,7 +42,7 @@ const columns = [
   },
 ];
 
-const linkStyle = "block py-1 t-nav leading-normal text-ash transition-colors hover:text-black";
+const linkStyle = "block py-1 t-nav leading-normal font-medium text-ash transition-colors hover:text-ink";
 
 /** The home page footer: a short introduction, three columns of links and the name set as wide as the page. */
 export function HomeFooter() {
@@ -50,7 +50,7 @@ export function HomeFooter() {
     <footer>
       <div className="wrap grid pt-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-x-10 lg:pt-[5.5rem]">
         <div className="flex flex-col items-start pb-8 lg:pb-0">
-          <Image src="/brand/logo.svg" alt={site.name} width={704} height={450} className="h-auto w-32" />
+          <Logo alt={site.name} className="h-auto w-32" />
           <p className="t-text mt-4 max-w-[16rem] leading-[1.75]">We design brands, build websites and run the campaigns that bring customers to them.</p>
           <p className="mt-5 flex items-center gap-2 text-xs text-ash">
             <span aria-hidden className="size-2 rounded-full bg-[#22c55e]" />
@@ -82,11 +82,11 @@ export function HomeFooter() {
 
       <div className="wrap">
         {/* The name fills the width in any font and climbs up from the line below. */}
-        <div className="overflow-hidden border-b border-black/10 pt-10 lg:pt-16">
+        <div className="overflow-hidden border-b border-ink/10 pt-10 lg:pt-16">
           <RiseFromLine>
             <svg aria-hidden viewBox="0 0 1000 228" className={`block h-auto w-full select-none ${sen.className}`}>
               {/* Stretched upwards: taller letters in the same width. */}
-              <text x="-20" y="197" transform="scale(1 1.15)" fontSize="219" textLength="1029" lengthAdjust="spacingAndGlyphs" fill="var(--color-black)">
+              <text x="-20" y="197" transform="scale(1 1.15)" fontSize="219" textLength="1029" lengthAdjust="spacingAndGlyphs" fill="var(--ink)">
                 Kreativ<tspan fill="var(--color-red)">ah</tspan>
               </text>
             </svg>
@@ -96,8 +96,8 @@ export function HomeFooter() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6">
           <p className="t-note">© 2026 Kreativah · Digital marketing agency</p>
           <div className="flex flex-wrap items-center gap-x-6 t-note">
-            <Link href="/privacy" className="inline-block py-1 hover:text-black">Privacy</Link>
-            <Link href="/terms" className="inline-block py-1 hover:text-black">Terms</Link>
+            <Link href="/privacy" className="inline-block py-1 hover:text-ink">Privacy</Link>
+            <Link href="/terms" className="inline-block py-1 hover:text-ink">Terms</Link>
             <BackToTop />
           </div>
         </div>

@@ -1,5 +1,47 @@
 @import "tailwindcss";
 
+/*
+ * The two looks of the site, light and dark. The script in app/layout.tsx picks one before the page is drawn.
+ * Colours are named for what they do: `ink` for words and lines, `paper` for the page, `card` for what lies on it.
+ * `black` and `white` never change, for words and shades on photos and on red.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --mist: #f5f5f5;
+  --ink: #111211;
+  --ash: #5c5f5b;
+  --dim: #878a86;
+  --red-words: #e21325;
+  --lamp: color-mix(in srgb, #e21325 9%, transparent);
+}
+/* Only on screens, so a printed page is always black on white. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    /* Plain greys: beside red, a black with any colour in it looks green. */
+    --paper: #101010;
+    --card: #1c1c1c;
+    --mist: #272727;
+    --ink: #f5f5f5;
+    --ash: #b2b2b2;
+    --dim: #9a9a9a;
+    /* A step lighter than the red of the buttons, so that small words can be read on black. */
+    --red-words: #ff404c;
+    --lamp: color-mix(in srgb, #e21325 12%, transparent);
+  }
+}
+
+@custom-variant dark {
+  @media screen {
+    &:where([data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -8,12 +50,18 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --color-red: #e21325;
   --color-black: #111211;
-  --color-paper: #f8f5f0;
-  --color-mist: #efebe4;
-  --color-ash: #5c5f5b;
-  --color-dim: #878a86;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-ash: var(--ash);
+  --color-dim: var(--dim);
+  /* Used by text-red alone. */
+  --text-color-red: var(--red-words);
   --breakpoint-xs: 26rem;
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The same unhurried spring as `glide` in components/motion.tsx, for CSS transitions. */
+  --ease-glide: linear(0, 0.11, 0.31, 0.503, 0.658, 0.772, 0.851, 0.905, 0.94, 0.963, 0.977, 0.986, 0.992, 0.996, 0.998, 0.999, 1);
   --animate-slide: slide 70s linear infinite;
   @keyframes slide {
     to {
@@ -34,11 +82,11 @@
     scroll-padding-top: 6rem;
   }
   body {
-    background: var(--color-paper);
-    color: var(--color-black);
+    background: var(--paper);
+    color: var(--ink);
     font-size: 1rem;
     line-height: 1.75;
-    font-weight: 400;
+    font-weight: 500;
   }
   h1,
   h2,
@@ -81,9 +129,55 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* The room above and below each home section: one size everywhere, so the page has one rhythm. */
+/* The room above and below each section: one size everywhere, so the pages share one rhythm. On phones the sections stand closer together. */
 @utility section-y {
   padding-block: clamp(3.5rem, 6.5vw, 6rem);
+  @media (width < 40rem) {
+    padding-block: 2.625rem;
+  }
+}
+
+/*
+ * The soft red light of the page opening, carried down the whole page. It swings from side to side and repeats,
+ * each light fading out before the next, so there is never an edge between two sections.
+ */
+@utility page-light {
+  --light: color-mix(in srgb, var(--color-red) 8%, transparent), color-mix(in srgb, var(--color-red) 3.5%, transparent) 48%, transparent;
+  background-image:
+    radial-gradient(min(48rem, 115vw) 32rem at 6% 34rem, var(--light)),
+    radial-gradient(min(52rem, 115vw) 34rem at 96% 88rem, var(--light)),
+    radial-gradient(min(46rem, 115vw) 30rem at 34% 142rem, var(--light));
+  background-size: 100% 176rem;
+  background-repeat: repeat-y;
+  @variant dark {
+    --light: color-mix(in srgb, var(--color-red) 7%, transparent), color-mix(in srgb, var(--color-red) 3%, transparent) 48%, transparent;
+  }
+}
+
+/* A card of clear glass on that light. Add a backdrop blur only where a picture passes behind it. `--glow` colours its shadow. */
+@utility glass {
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.42));
+  box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgb(255 255 255 / 0.7), 0 28px 56px -40px var(--glow, rgb(0 0 0 / 0.26));
+  @variant dark {
+    border-color: rgb(255 255 255 / 0.11);
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 28px 56px -40px #000;
+  }
+}
+
+/* A card of frosted glass, for one that lies over a photo. */
+@utility frost {
+  border: 1px solid #fff;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 24px 60px -30px #00000055;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  @variant dark {
+    border-color: rgb(255 255 255 / 0.12);
+    background: color-mix(in srgb, var(--card) 86%, transparent);
+    box-shadow: 0 24px 60px -30px #000;
+  }
 }
 
 @utility display {
@@ -145,13 +239,13 @@
  * parts shared with other pages take them through the home: variant, so those pages keep their own type.
  */
 /* Wide screens where the steps section holds still while it scrolls. Same condition as pinQuery in journey-steps.tsx. */
-@custom-variant pin (@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference));
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference));
 
 @custom-variant home (&:where(:root:has(#home) *));
 
 @utility t-section {
   font-family: var(--font-heading);
-  font-size: clamp(2.125rem, 4.4vw, 3rem);
+  font-size: clamp(2.375rem, 5vw, 3.5rem);
   font-weight: var(--heading-weight, 400);
   line-height: 1.08;
   letter-spacing: -0.028em;
@@ -161,7 +255,7 @@
 @utility t-closing {
   font-family: var(--font-heading);
   /* Shrinks with the screen on phones, so each of its two lines stays on one line. */
-  font-size: max(min(8.4vw, 2.25rem), min(5.4vw, 4rem));
+  font-size: max(min(8.4vw, 2.25rem), min(6vw, 4.5rem));
   font-weight: var(--heading-weight, 400);
   line-height: 1.08;
   letter-spacing: -0.028em;
@@ -195,7 +289,7 @@
 @utility t-feature {
   font-family: var(--font-sans);
   font-size: 1.875rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.03em;
 }
@@ -203,28 +297,30 @@
 @utility t-item {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: normal;
 }
 
 @utility t-lead {
+  font-weight: 500;
   font-size: 0.9375rem;
   line-height: 1.8;
-  color: var(--color-ash);
+  color: var(--ash);
 }
 
 @utility t-text {
+  font-weight: 500;
   font-size: 0.84375rem;
   line-height: 1.85;
-  color: var(--color-ash);
+  color: var(--ash);
 }
 
 @utility t-nav {
   font-size: 0.84375rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--color-ash);
+  color: var(--ash);
 }
 
 @utility t-link {
@@ -235,9 +331,9 @@
 
 @utility t-note {
   font-size: 0.78125rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--color-dim);
+  color: var(--dim);
 }
 
 @utility t-label {
@@ -247,13 +343,13 @@
   line-height: 1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-dim);
+  color: var(--dim);
 }
 
 @utility t-number {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--color-dim);
+  color: var(--dim);
 }
 
 @utility link {
@@ -263,4 +359,33 @@
   &:hover {
     text-decoration-thickness: 2px;
   }
+}
+
+/* Questions open and close smoothly. Browsers without this simply open them at once. */
+@media (prefers-reduced-motion: no-preference) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-glide),
+      content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Changing between light and dark is one soft fade of the whole page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}
+
+/* The custom cursor. <CustomCursor /> adds custom-cursor-on only while its own arrow is on screen. */
+.custom-cursor-on,
+.custom-cursor-on * {
+  cursor: none !important;
 }

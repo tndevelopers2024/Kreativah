@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { About } from "@/components/about";
 import { Banner } from "@/components/banner";
-import { ButtonLink } from "@/components/button";
+import { ButtonLink, PillLink } from "@/components/button";
 import { Channels } from "@/components/channels";
 import { Faq } from "@/components/faq";
+import { FromBlog } from "@/components/from-blog";
+import { HowItWorks } from "@/components/how-it-works";
 import { IndustryPhotos } from "@/components/industry-photos";
 import { Journey } from "@/components/journey";
 import { Lead } from "@/components/lead";
 import { DriftPhoto, FocusWords, HomeMotion, Rise } from "@/components/motion";
+import { OurWork } from "@/components/our-work";
 import { OneShoot } from "@/components/one-shoot";
 import { QuoteSection } from "@/components/quote-section";
 import { Report } from "@/components/report";
-import { ServiceTiles } from "@/components/service-tiles";
+import { ServiceLine } from "@/components/service-line";
 import { Testimonials } from "@/components/testimonials";
 import { WhyUs } from "@/components/why-us";
 import planning from "@/images/planning.jpg";
+import { promises } from "@/lib/promises";
 import { questions } from "@/lib/questions";
 import { getService } from "@/lib/services";
 
@@ -23,7 +27,7 @@ import { getService } from "@/lib/services";
 const showStarts: boolean = false;
 // The phone screens, "How customers find you now".
 const showJourney: boolean = false;
-// "What you can hold us to" and "How a project runs".
+// "What you can hold us to" and "How a project runs". The steps also show in "How it works".
 const showPromisesAndProcess: boolean = false;
 
 const starts = [
@@ -41,33 +45,26 @@ const steps = [
   { t: "Improve", d: "Once it is live, we report on enquiries and sales, then fix what is not working." },
 ];
 
-const promises = [
-  { t: "You own everything", d: "Domain, ad accounts, design files and pages are set up in your name." },
-  { t: "You see real numbers", d: "Reports cover enquiries and sales, including what did not work." },
-  { t: "You explain it once", d: "One team handles brand, web and campaigns, so nothing gets lost between suppliers." },
-];
-
 export default function Home() {
   return (
-    <HomeMotion>
+    <HomeMotion className="[--glow:color-mix(in_srgb,var(--color-red)_24%,transparent)]">
       {/* Without scripts nothing would bring the hidden parts in. */}
-      <noscript><style>{"[data-motion]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}[data-night]{display:none}header{background:var(--color-black)!important}"}</style></noscript>
+      <noscript><style>{"[data-motion]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}"}</style></noscript>
       <Banner />
 
       <Channels />
 
       {showJourney && <Journey />}
 
-      <section className="section-y" aria-labelledby="services">
-        <div className="wrap pb-10 lg:pb-14">
-          <Rise><h2 id="services" className="t-section">
-            <span className="block">Eight services,</span> <span className="block">one <span className="text-red">team</span></span>
-          </h2></Rise>
-          <Lead>Branding, websites, search, social media and ads, planned together. Take one service or take several.</Lead>
-        </div>
-        <div className="wrap">
-          <ServiceTiles />
-        </div>
+      <section className="wrap section-y text-center" aria-labelledby="services">
+        <Rise><h2 id="services" className="t-section">
+          Eight services, one <span className="text-red">team</span>
+        </h2></Rise>
+        <Lead className="mx-auto">Branding, websites, search, social media and ads, planned together. Take one service or take several.</Lead>
+        <div className="mt-14 max-sm:mt-9"><ServiceLine /></div>
+        <Rise className="mt-12 flex justify-center max-sm:mt-6">
+          <PillLink href="/services">View all services</PillLink>
+        </Rise>
       </section>
 
       {showStarts && (
@@ -90,31 +87,37 @@ export default function Home() {
         </section>
       )}
 
+      {/* What we do, the proof, who we are, whether it is for you, how it goes, then the questions. */}
+      <OurWork />
+
       <OneShoot />
 
-      <section className="section-y" aria-labelledby="industries">
-        <div className="wrap pb-10 lg:pb-14">
+      <About />
+
+      <WhyUs />
+
+      <section aria-labelledby="industries">
+        <IndustryPhotos>
           <Rise><h2 id="industries" className="t-section">
-            <span className="block">What business</span> <span className="block">are you <span className="text-red">in?</span></span>
+            What business are you <span className="text-red">in?</span>
           </h2></Rise>
-          <Lead>A hospital and a sweet shop should not get the same marketing plan. We start from how people choose.</Lead>
-        </div>
-        <IndustryPhotos />
+          <Lead className="mx-auto">A hospital and a sweet shop should not get the same marketing plan. We start from how people choose.</Lead>
+        </IndustryPhotos>
       </section>
 
       {showPromisesAndProcess && (
         <>
-          <section className="bg-mist" aria-labelledby="promises">
+          <section aria-labelledby="promises-report">
             <div className="wrap grid items-center gap-12 py-12 lg:grid-cols-2 lg:gap-20 lg:py-16">
               <div>
-                <Rise><h2 id="promises" className="t-section">
+                <Rise><h2 id="promises-report" className="t-section">
                   <span className="block">What you can</span> <span className="block">hold us <span className="text-red">to</span></span>
                 </h2></Rise>
                 <dl className="mt-10 flex flex-col gap-9">
                   {promises.map((p, i) => (
-                    <Rise key={p.t} delay={i * 0.08}>
-                      <dt className="t-card">{p.t}</dt>
-                      <dd className="t-text mt-2 max-w-[38ch]">{p.d}</dd>
+                    <Rise key={p.title} delay={i * 0.08}>
+                      <dt className="t-card">{p.title}</dt>
+                      <dd className="t-text mt-2 max-w-[38ch]">{p.text}</dd>
                     </Rise>
                   ))}
                 </dl>
@@ -123,7 +126,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="bg-mist" aria-labelledby="process">
+          <section aria-labelledby="process">
             <div className="wrap grid gap-12 py-12 lg:grid-cols-2 lg:gap-20 lg:py-16">
               <DriftPhoto src={planning} alt="Two people going through a plan at a table, one of them taking notes" sizes="(min-width: 1024px) 800px, 100vw" className="aspect-[3/2] lg:order-2 lg:aspect-auto" />
               <div>
@@ -145,22 +148,29 @@ export default function Home() {
         </>
       )}
 
-      <WhyUs />
-
-      <About />
+      <section aria-labelledby="how">
+        <HowItWorks steps={steps}>
+          <Rise><h2 id="how" className="t-section">
+            How it <span className="text-red">works</span>
+          </h2></Rise>
+          <Lead className="mx-auto">Four steps, and you know the scope, the timeline and the price before any work starts.</Lead>
+        </HowItWorks>
+      </section>
 
       <Testimonials />
 
-      <section className="wrap section-y grid gap-10 lg:grid-cols-2" aria-labelledby="questions">
-        <div>
+      <FromBlog />
+
+      <section className="wrap section-y grid gap-10 max-sm:gap-7 lg:grid-cols-2" aria-labelledby="questions">
+        <div className="max-lg:text-center">
           <Rise><h2 id="questions" className="t-section">
             <span className="block">Questions</span> <span className="block">people ask <span className="text-red">first</span></span>
           </h2></Rise>
-          <Lead>The things worth knowing before you start, answered plainly, so you know what to ask us about next.</Lead>
+          <Lead className="max-lg:mx-auto">The things worth knowing before you start, answered plainly, so you know what to ask us about next.</Lead>
         </div>
         <Rise>
-          <Faq items={questions} />
-          <p className="t-text mt-10">Have a different question? <a href="#quote" className="link t-link inline-block py-1 text-black">Ask us</a>.</p>
+          <div className="glass rounded-3xl px-6 py-2 sm:px-8 sm:py-3"><Faq items={questions} /></div>
+          <p className="t-text mt-6 max-lg:text-center max-sm:mt-3">Have a different question? <a href="#quote" className="link t-link inline-block py-1 text-ink max-sm:py-3">Ask us</a>.</p>
         </Rise>
       </section>
 

@@ -13,7 +13,7 @@ const top = Math.max(...months.map((x) => x.v));
 /** A sample of the monthly report. The numbers are made up and the card says so. */
 export function Report() {
   return (
-    <figure className="rounded-2xl bg-white p-6 text-black sm:p-8">
+    <figure className="glass rounded-2xl p-6 text-ink sm:p-8">
       <figcaption>
         <span className="t-card block">June report for Your Business</span>
         <span className="t-note mt-1 block">Example, with made-up numbers</span>
@@ -27,7 +27,7 @@ export function Report() {
         ))}
       </dl>
       <p className="mt-8 text-[0.84375rem] font-semibold">Enquiries each month</p>
-      <ol aria-hidden className="mt-3 flex h-44 items-end border-b border-black/25 pt-7">
+      <ol aria-hidden className="mt-3 flex h-44 items-end border-b border-ink/25 pt-7">
         {months.map(({ m, v }, i) => (
           <li key={m} className="group flex h-full flex-1 items-end justify-center">
             <span className="relative w-6" style={{ height: `${(v / top) * 100}%` }}>
@@ -37,18 +37,18 @@ export function Report() {
           </li>
         ))}
       </ol>
-      <div aria-hidden className="mt-2 flex font-mono text-[0.65625rem] font-medium text-[#686b67]">
+      <div aria-hidden className="mt-2 flex font-mono text-[0.65625rem] font-medium text-[#686b67] dark:text-ash">
         {months.map(({ m }) => <span key={m} className="flex-1 text-center">{m}</span>)}
       </div>
       {/* A table ignores the 1px width of sr-only, so the wrapper carries it. */}
       <div className="sr-only">
-        <table className="[&_th]:font-normal">
+        <table className="[&_th]:font-medium">
           <caption>Enquiries each month, example</caption>
           <thead><tr><th>Month</th><th>Enquiries</th></tr></thead>
           <tbody>{months.map(({ m, v }) => <tr key={m}><td>{m}</td><td>{v}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="t-text mt-6 border-t border-black/15 pt-4">What did not work: the video ad in May. We stopped it.</p>
+      <p className="t-text mt-6 border-t border-ink/15 pt-4">What did not work: the video ad in May. We stopped it.</p>
     </figure>
   );
 }

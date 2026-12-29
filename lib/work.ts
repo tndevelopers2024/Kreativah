@@ -9,5 +9,5 @@ export type Project = {
   alt: string;
 };
 
-/** Add real projects here. The Our Work page switches to a project grid once there is one. */
+/** Add real projects here. The home page shows the first five and the Our work page (app/work) shows them all. */
 export const projects: Project[] = [];

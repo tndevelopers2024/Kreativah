@@ -81,14 +81,14 @@ export function JourneySteps({ lines, last, intro, steps, photo }: { lines: stri
             ))}
           </h2>
           <p className="t-lead mt-5 max-w-[46ch]">{intro}</p>
-          <ol className="mt-8 border-b border-black/10">
+          <ol className="mt-8 border-b border-ink/10">
             {steps.map((s, i) => {
               const on = i === active;
               return (
-                <li key={s.title} className="relative border-t border-black/10">
-                  <motion.span aria-hidden style={{ scaleX: on ? bar : 0 }} className="absolute inset-x-0 -top-px h-px origin-left bg-black" />
+                <li key={s.title} className="relative border-t border-ink/10">
+                  <motion.span aria-hidden style={{ scaleX: on ? bar : 0 }} className="absolute inset-x-0 -top-px h-px origin-left bg-ink" />
                   <h3 className="t-item">
-                    <button type="button" aria-expanded={on} onClick={() => choose(i)} className={`flex w-full items-baseline gap-3 py-4 text-left font-normal transition-colors duration-500 hover:text-black ${on ? "text-black" : "text-ash"}`}>
+                    <button type="button" aria-expanded={on} onClick={() => choose(i)} className={`flex w-full items-baseline gap-3 py-4 text-left font-medium transition-colors duration-500 hover:text-ink ${on ? "text-ink" : "text-ash"}`}>
                       <span className={`t-number transition-colors duration-500 ${on ? "text-red" : ""}`}>{i + 1}.</span> {s.title}
                     </button>
                   </h3>
@@ -108,7 +108,7 @@ export function JourneySteps({ lines, last, intro, steps, photo }: { lines: stri
           <motion.div style={{ y: drift }} className="absolute inset-x-0 -inset-y-[7%]">
             <Image src={photo} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 95vw, 300vw" className="object-cover" />
           </motion.div>
-          <div data-screen className="relative h-[31rem] w-[17rem] overflow-hidden rounded-[2.25rem] border-[9px] border-black bg-white shadow-2xl shadow-black/40">
+          <div data-screen data-theme="light" className="relative h-[31rem] w-[17rem] overflow-hidden rounded-[2.25rem] border-[9px] border-black bg-white text-black shadow-2xl shadow-black/40">
             {steps.map((s, i) => (
               <div key={s.title} data-on={i === active || undefined} className="screen absolute inset-0">{s.screen}</div>
             ))}

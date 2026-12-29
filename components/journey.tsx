@@ -118,7 +118,7 @@ const steps = [
 /** An example, our own agency, followed through the four places a customer meets it. */
 export function Journey() {
   return (
-    <section className="bg-mist" aria-labelledby="journey">
+    <section aria-labelledby="journey">
       <JourneySteps
         lines={[["How", "customers"], ["find", "you"]]}
         last="now"
